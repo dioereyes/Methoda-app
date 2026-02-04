@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Methoda User Guide - How to Use</title>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=IBM+Plex+Mono:wght@400;500;600&family=Karla:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #0a0e17;
+            --bg-secondary: #131824;
+            --bg-tertiary: #1a2030;
+            --accent-primary: #4a9eff;
+            --accent-secondary: #7c3aed;
+            --accent-warm: #f59e0b;
+            --text-primary: #e5e7eb;
+            --text-secondary: #9ca3af;
+            --text-muted: #6b7280;
+            --border: #2d3748;
+            --success: #10b981;
+            --warning: #f59e0b;
+        }
+
+        body {
+            font-family: 'Karla', sans-serif;
+            background: linear-gradient(135deg, var(--bg-primary) 0%, #0f1419 100%);
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        nav {
+            padding: 20px 0;
+            margin-bottom: 40px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .logo {
+            font-family: 'DM Serif Display', serif;
+            font-size: 28px;
+            font-style: italic;
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 10px;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .back-link:hover {
+            color: var(--text-primary);
+        }
+
+        h1 {
+            font-family: 'DM Serif Display', serif;
+            font-size: 48px;
+            font-style: italic;
+            margin-bottom: 16px;
+        }
+
+        .subtitle {
+            font-size: 18px;
+            color: var(--text-secondary);
+            margin-bottom: 60px;
+        }
+
+        h2 {
+            font-size: 32px;
+            margin: 60px 0 24px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid var(--border);
+        }
+
+        h3 {
+            font-size: 24px;
+            margin: 40px 0 16px;
+            color: var(--accent-primary);
+        }
+
+        h4 {
+            font-size: 18px;
+            margin: 24px 0 12px;
+            font-family: 'IBM Plex Mono', monospace;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        p {
+            margin-bottom: 16px;
+            color: var(--text-secondary);
+        }
+
+        .info-box {
+            background: rgba(74, 158, 255, 0.1);
+            border-left: 4px solid var(--accent-primary);
+            padding: 20px;
+            margin: 24px 0;
+            border-radius: 8px;
+        }
+
+        .warning-box {
+            background: rgba(245, 158, 11, 0.1);
+            border-left: 4px solid var(--warning);
+            padding: 20px;
+            margin: 24px 0;
+            border-radius: 8px;
+        }
+
+        .success-box {
+            background: rgba(16, 185, 129, 0.1);
+            border-left: 4px solid var(--success);
+            padding: 20px;
+            margin: 24px 0;
+            border-radius: 8px;
+        }
+
+        .step-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 30px;
+            margin: 24px 0;
+        }
+
+        .step-number {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            border-radius: 50%;
+            text-align: center;
+            line-height: 40px;
+            font-weight: bold;
+            margin-right: 12px;
+            font-family: 'DM Serif Display', serif;
+            font-style: italic;
+        }
+
+        ul, ol {
+            margin: 16px 0 16px 24px;
+            color: var(--text-secondary);
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        code {
+            background: var(--bg-tertiary);
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 13px;
+            color: var(--accent-primary);
+        }
+
+        .example {
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .example-title {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: transform 0.3s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .toc {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 40px;
+        }
+
+        .toc h3 {
+            margin-top: 0;
+            margin-bottom: 20px;
+        }
+
+        .toc ul {
+            list-style: none;
+            margin: 0;
+        }
+
+        .toc a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            display: block;
+            padding: 8px 0;
+            transition: color 0.3s;
+        }
+
+        .toc a:hover {
+            color: var(--accent-primary);
+        }
+
+        .video-placeholder {
+            background: var(--bg-tertiary);
+            border: 2px dashed var(--border);
+            border-radius: 12px;
+            padding: 60px;
+            text-align: center;
+            margin: 30px 0;
+            color: var(--text-muted);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <nav>
+            <div class="logo">Methoda</div>
+            <a href="landing-page.html" class="back-link">← Back to Home</a>
+        </nav>
+
+        <h1>User Guide</h1>
+        <p class="subtitle">Everything you need to know to build better research designs</p>
+
+        <!-- Table of Contents -->
+        <div class="toc">
+            <h3>Contents</h3>
+            <ul>
+                <li><a href="#getting-started">Getting Started</a></li>
+                <li><a href="#step-by-step">Step-by-Step Walkthrough</a></li>
+                <li><a href="#examples">Example Projects</a></li>
+                <li><a href="#tips">Best Practices</a></li>
+                <li><a href="#common-mistakes">Avoiding Common Mistakes</a></li>
+                <li><a href="#faq">Frequently Asked Questions</a></li>
+                <li><a href="#troubleshooting">Troubleshooting</a></li>
+            </ul>
+        </div>
+
+        <!-- Getting Started -->
+        <section id="getting-started">
+            <h2>Getting Started</h2>
+
+            <p>Methoda is a visual tool for building research designs. Instead of writing paragraphs about your methodology, you <strong>build it visually</strong> by defining variables, connecting relationships, and validating your logic.</p>
+
+            <div class="info-box">
+                <strong>💡 Key Concept:</strong> Methoda teaches you to think about research structure BEFORE writing. Your research question will emerge FROM your variable structure—not the other way around.
+            </div>
+
+            <h3>What You'll Learn</h3>
+            <ul>
+                <li>How to identify independent vs dependent variables</li>
+                <li>The difference between correlation and causation</li>
+                <li>Why control variables matter</li>
+                <li>How to operationalize abstract concepts</li>
+                <li>What design types allow you to claim (and what they don't)</li>
+            </ul>
+
+            <h3>Quick Start (3 minutes)</h3>
+            <ol>
+                <li>Go to <a href="app.html" style="color: var(--accent-primary);">app.html</a></li>
+                <li>Choose one of the example studies (Social Anxiety or Sleep)</li>
+                <li>Click through all 5 steps to see the complete flow</li>
+                <li>Export the design summary to see what the final output looks like</li>
+            </ol>
+
+            <div class="success-box">
+                <strong>✓ Recommended:</strong> Try an example first before building your own. It's easier to learn by seeing a complete study.
+            </div>
+        </section>
+
+        <!-- Step-by-Step -->
+        <section id="step-by-step">
+            <h2>Step-by-Step Walkthrough</h2>
+
+            <div class="step-card">
+                <h3><span class="step-number">1</span>Research Idea</h3>
+                <p>Start by describing what you want to study in plain language.</p>
+
+                <h4>What to do:</h4>
+                <ul>
+                    <li>Choose an example study OR click "Start From Scratch"</li>
+                    <li>Answer: "What do you want to study?"</li>
+                    <li>Answer: "What do you think changes?"</li>
+                </ul>
+
+                <div class="example">
+                    <div class="example-title">Good Example</div>
+                    <p><strong>What to study:</strong> "I want to study how social anxiety affects college students during classroom discussions"</p>
+                    <p><strong>What changes:</strong> "Students with higher anxiety levels tend to participate less frequently in class"</p>
+                </div>
+
+                <div class="warning-box">
+                    <strong>⚠️ Common Mistake:</strong> Being too vague. "I want to study anxiety" isn't specific enough. Say what aspect of anxiety, in what context, affecting what outcome.
+                </div>
+            </div>
+
+            <div class="step-card">
+                <h3><span class="step-number">2</span>Define Structure</h3>
+                <p>Identify the pieces of your research: independent variables (IV), dependent variables (DV), and control variables (CV).</p>
+
+                <h4>Variable Types Explained:</h4>
+                <ul>
+                    <li><strong>Independent Variable (IV):</strong> What you think causes change or what you're observing/manipulating</li>
+                    <li><strong>Dependent Variable (DV):</strong> What you think is affected—the outcome you're measuring</li>
+                    <li><strong>Control Variable (CV):</strong> Factors you need to account for that might also affect the DV</li>
+                </ul>
+
+                <div class="example">
+                    <div class="example-title">Example Structure</div>
+                    <p><strong>IV:</strong> Social Anxiety Level</p>
+                    <p><strong>DV:</strong> Class Participation Frequency</p>
+                    <p><strong>CV:</strong> Class Size (larger classes might reduce participation opportunities)</p>
+                </div>
+
+                <h4>How to add variables:</h4>
+                <ol>
+                    <li>Click the variable type from the left panel</li>
+                    <li>A new variable appears on the canvas</li>
+                    <li>Click the variable name to rename it</li>
+                    <li>Repeat for all your variables</li>
+                </ol>
+
+                <div class="info-box">
+                    <strong>💡 Tip:</strong> You need at least 1 IV and 1 DV to continue. Control variables are optional but strengthen your design.
+                </div>
+            </div>
+
+            <div class="step-card">
+                <h3><span class="step-number">3</span>Build Relationships</h3>
+                <p>Show how your variables relate to each other. This is where you visualize your hypothesis.</p>
+
+                <h4>How to connect variables:</h4>
+                <ol>
+                    <li>Click a variable to select it</li>
+                    <li>Click "Connect Selected" in the toolbar</li>
+                    <li>Click the target variable</li>
+                    <li>Choose the relationship type:
+                        <ul>
+                            <li><strong>"Is associated with":</strong> Variables are related (correlational)</li>
+                            <li><strong>"Affects":</strong> One variable causes changes in another (causal)</li>
+                        </ul>
+                    </li>
+                </ol>
+
+                <div class="warning-box">
+                    <strong>⚠️ IMPORTANT: Causation Requires Commitment</strong><br/><br/>
+                    If you choose "affects" (causal claim), the system will ask you to commit to ONE of:
+                    <ul>
+                        <li>"This is an experimental design (I will manipulate the IV)"</li>
+                        <li>"This is a theoretical claim only"</li>
+                        <li>"I'll revise to 'associated with' instead"</li>
+                    </ul>
+                    This teaches you that causation has requirements—you can't claim it lightly.
+                </div>
+
+                <div class="example">
+                    <div class="example-title">Correlational vs Causal</div>
+                    <p><strong>Correlational:</strong> "Social Anxiety Level" ↔ is associated with ↔ "Class Participation"<br/>
+                    <em>You're observing a relationship but not claiming one causes the other.</em></p>
+
+                    <p><strong>Causal:</strong> "Study Intervention" → affects → "Exam Score"<br/>
+                    <em>You're claiming the intervention CAUSES score changes (requires experimental design).</em></p>
+                </div>
+            </div>
+
+            <div class="step-card">
+                <h3><span class="step-number">4</span>Refine & Measure</h3>
+                <p>Define HOW you'll actually measure each variable. This is operationalization.</p>
+
+                <h4>For each variable, specify:</h4>
+                <ul>
+                    <li><strong>Measurement Type:</strong> Quantitative (numerical) or Qualitative (categorical)</li>
+                    <li><strong>Scale Type:</strong> Nominal, Ordinal, Interval, or Ratio</li>
+                    <li><strong>Operational Definition:</strong> Exact method of measurement</li>
+                </ul>
+
+                <div class="example">
+                    <div class="example-title">Good Operationalization</div>
+                    <p><strong>Variable:</strong> Social Anxiety Level</p>
+                    <ul>
+                        <li>Measurement Type: Quantitative</li>
+                        <li>Scale Type: Interval</li>
+                        <li>Operational Definition: "Score on Beck Anxiety Inventory (0-63 scale, administered at study start)"</li>
+                    </ul>
+                </div>
+
+                <div class="warning-box">
+                    <strong>⚠️ Vague = Bad:</strong><br/>
+                    ❌ "Measure anxiety with a survey"<br/>
+                    ✅ "Score on Beck Anxiety Inventory (0-63 scale)"
+                </div>
+
+                <h4>Scale Types Quick Reference:</h4>
+                <ul>
+                    <li><strong>Nominal:</strong> Categories with no order (gender, major, yes/no)</li>
+                    <li><strong>Ordinal:</strong> Categories with order but unequal intervals (class rank, Likert scales)</li>
+                    <li><strong>Interval:</strong> Equal intervals, no true zero (temperature in °C, IQ scores)</li>
+                    <li><strong>Ratio:</strong> Equal intervals + true zero (height, age, number of errors)</li>
+                </ul>
+            </div>
+
+            <div class="step-card">
+                <h3><span class="step-number">5</span>Validate Design</h3>
+                <p>Review your complete design and address any methodological issues.</p>
+
+                <h4>What you'll see:</h4>
+                <ul>
+                    <li><strong>Research Question:</strong> Generated FROM your variable structure</li>
+                    <li><strong>Hypotheses:</strong> H1 (alternative) and H0 (null)</li>
+                    <li><strong>Validation Feedback:</strong> Warnings about design issues</li>
+                    <li><strong>Design Summary:</strong> Complete overview of your methodology</li>
+                </ul>
+
+                <h4>Common validation warnings:</h4>
+                <ul>
+                    <li>"Consider additional variables" — If you only have 1 IV and 1 DV with no controls</li>
+                    <li>"Experimental design requirement" — If you claimed causation</li>
+                    <li>"Unconnected control variable" — If you added a CV but didn't connect it to the DV</li>
+                </ul>
+
+                <div class="success-box">
+                    <strong>✓ Ready to Export:</strong> Click "Export Design for Submission" to get a professional summary you can submit to your professor or use as the foundation for your methods section.
+                </div>
+            </div>
+        </section>
+
+        <!-- Examples -->
+        <section id="examples">
+            <h2>Example Projects</h2>
+
+            <h3>Example 1: Social Anxiety & Participation (Correlational)</h3>
+            <div class="example">
+                <p><strong>Research Question:</strong> How does social anxiety level relate to class participation frequency?</p>
+                <p><strong>Design Type:</strong> Correlational (observational)</p>
+                <p><strong>Variables:</strong></p>
+                <ul>
+                    <li>IV: Social Anxiety Level (Beck Anxiety Inventory score)</li>
+                    <li>DV: Class Participation Frequency (number of times raised hand per 50-min class)</li>
+                    <li>CV: Class Size (total enrolled students)</li>
+                </ul>
+                <p><strong>Relationship:</strong> Social Anxiety ↔ is associated with ↔ Participation</p>
+                <p><strong>Can Claim:</strong> Correlation/association only (not causation)</p>
+            </div>
+
+            <h3>Example 2: Sleep & Academic Performance (Correlational)</h3>
+            <div class="example">
+                <p><strong>Research Question:</strong> How does sleep duration relate to exam performance?</p>
+                <p><strong>Design Type:</strong> Correlational</p>
+                <p><strong>Variables:</strong></p>
+                <ul>
+                    <li>IV: Hours of Sleep per Night (self-reported average)</li>
+                    <li>DV: Exam Score (percentage on final exam)</li>
+                    <li>CV: Study Hours per Week</li>
+                </ul>
+                <p><strong>Relationship:</strong> Sleep Hours ↔ is associated with ↔ Exam Score</p>
+                <p><strong>Can Claim:</strong> Relationship between sleep and performance (not causation)</p>
+            </div>
+
+            <h3>Example 3: Study Intervention (Experimental - Causal)</h3>
+            <div class="example">
+                <p><strong>Research Question:</strong> Does active learning intervention improve exam scores?</p>
+                <p><strong>Design Type:</strong> Experimental</p>
+                <p><strong>Variables:</strong></p>
+                <ul>
+                    <li>IV: Study Intervention (active learning vs control group)</li>
+                    <li>DV: Exam Score (percentage on standardized test)</li>
+                    <li>CV: Prior GPA</li>
+                </ul>
+                <p><strong>Relationship:</strong> Study Intervention → affects → Exam Score</p>
+                <p><strong>Requirements:</strong> Random assignment, manipulation of IV, control group</p>
+                <p><strong>Can Claim:</strong> Causation (if executed properly)</p>
+            </div>
+        </section>
+
+        <!-- Best Practices -->
+        <section id="tips">
+            <h2>Best Practices</h2>
+
+            <h3>1. Start With Examples</h3>
+            <p>If you're new to research design, choose one of the built-in examples first. Walk through the entire flow to understand how the pieces fit together.</p>
+
+            <h3>2. Be Specific About Variables</h3>
+            <p>Don't say "stress" — say "cortisol level" or "score on Perceived Stress Scale"<br/>
+            Don't say "memory" — say "number of words recalled" or "digit span test score"</p>
+
+            <h3>3. Think Before You Connect</h3>
+            <p>Before connecting two variables, ask yourself:</p>
+            <ul>
+                <li>Am I claiming one CAUSES the other? (requires experimental design)</li>
+                <li>Or am I just saying they're RELATED? (correlational is fine)</li>
+            </ul>
+
+            <h3>4. Always Add Control Variables</h3>
+            <p>Even simple studies benefit from controls. Ask: "What else might affect my DV?"</p>
+
+            <h3>5. Operationalize Everything</h3>
+            <p>Every variable needs a concrete measurement method. If you can't measure it, you can't study it.</p>
+
+            <h3>6. Read the Validation Feedback</h3>
+            <p>The warnings aren't just errors—they're teaching moments. Click on them to understand why they matter.</p>
+
+            <h3>7. Use the Export Function</h3>
+            <p>The export isn't just a summary—it's a learning document that shows your methodological decisions.</p>
+        </section>
+
+        <!-- Common Mistakes -->
+        <section id="common-mistakes">
+            <h2>Avoiding Common Mistakes</h2>
+
+            <div class="warning-box">
+                <h3>Mistake #1: Confusing Correlation with Causation</h3>
+                <p><strong>Wrong:</strong> "Hours studied CAUSES higher grades" (based on survey data)</p>
+                <p><strong>Right:</strong> "Hours studied is ASSOCIATED WITH higher grades"</p>
+                <p><strong>Why:</strong> Unless you randomly assigned study hours and controlled the environment, you're observing a correlation, not proving causation.</p>
+            </div>
+
+            <div class="warning-box">
+                <h3>Mistake #2: Vague Operational Definitions</h3>
+                <p><strong>Wrong:</strong> "Measure happiness with a questionnaire"</p>
+                <p><strong>Right:</strong> "Score on Subjective Happiness Scale (1-7 Likert scale, 4 items, α=.86)"</p>
+                <p><strong>Why:</strong> Specificity allows replication and shows you've thought through measurement.</p>
+            </div>
+
+            <div class="warning-box">
+                <h3>Mistake #3: Forgetting Control Variables</h3>
+                <p><strong>Wrong:</strong> Only studying "Tutoring → Grades"</p>
+                <p><strong>Right:</strong> Studying "Tutoring → Grades" while controlling for prior achievement</p>
+                <p><strong>Why:</strong> High achievers might seek tutoring more. Without controls, you can't rule out this alternative explanation.</p>
+            </div>
+
+            <div class="warning-box">
+                <h3>Mistake #4: Backwards Causation</h3>
+                <p><strong>Wrong:</strong> Connecting DV → IV (e.g., "Test Score → Study Hours")</p>
+                <p><strong>Right:</strong> IV → DV (e.g., "Study Hours → Test Score")</p>
+                <p><strong>Why:</strong> Methoda will warn you if direction seems backwards, but pay attention to logic.</p>
+            </div>
+        </section>
+
+        <!-- FAQ -->
+        <section id="faq">
+            <h2>Frequently Asked Questions</h2>
+
+            <h3>Can I save my project?</h3>
+            <p>Currently, projects save in your browser's local storage. They'll be there when you return, but clearing browser data will delete them. We're working on cloud saving for paid accounts.</p>
+
+            <h3>Can I edit a project after exporting?</h3>
+            <p>Yes! You can go back through the steps and make changes anytime. Just re-export when done.</p>
+
+            <h3>How do I know if my design is good?</h3>
+            <p>The validation step will flag critical errors. If you have zero critical errors and you've thought through measurement, you're in good shape. But remember: Methoda teaches structure, not domain expertise. Your professor knows your field better.</p>
+
+            <h3>What if I don't know what design type to use?</h3>
+            <p>Click "Learn About Design Types" in Step 3. It explains experimental, correlational, quasi-experimental, and longitudinal designs with examples.</p>
+
+            <h3>Can I use this for qualitative research?</h3>
+            <p>Partially. You can map variables and relationships, but Methoda is optimized for quantitative designs. Qualitative methods (ethnography, grounded theory) have different logic.</p>
+
+            <h3>Will this write my methods section for me?</h3>
+            <p>No. It gives you the structure and key decisions documented, but YOU still write the prose. That's intentional—writing is part of learning.</p>
+
+            <h3>Is this considered cheating?</h3>
+            <p>No. Methoda is a thinking tool, not a writing tool. It forces you to make methodological decisions and teaches you why they matter. Most professors see this as legitimate scaffolding.</p>
+        </section>
+
+        <!-- Troubleshooting -->
+        <section id="troubleshooting">
+            <h2>Troubleshooting</h2>
+
+            <h3>I can't move to the next step</h3>
+            <p><strong>Cause:</strong> You haven't completed the minimum requirements for the current step.</p>
+            <p><strong>Solution:</strong> Check what's needed:
+                <ul>
+                    <li>Step 1: Fill in both text boxes (20+ characters each)</li>
+                    <li>Step 2: Add at least 1 IV and 1 DV</li>
+                    <li>Step 3: Create at least 1 connection between variables</li>
+                    <li>Step 4: Define measurement type for at least 1 variable</li>
+                </ul>
+            </p>
+
+            <h3>My variables won't connect</h3>
+            <p><strong>Cause:</strong> You haven't selected a source variable first.</p>
+            <p><strong>Solution:</strong> Click a variable to select it (it will highlight), THEN click "Connect Selected", THEN click the target variable.</p>
+
+            <h3>The validation says I'm missing something but I'm not</h3>
+            <p><strong>Cause:</strong> Validation is looking at structure, not names.</p>
+            <p><strong>Solution:</strong> Make sure you actually connected your IV to your DV (there should be an arrow between them on the canvas).</p>
+
+            <h3>Export isn't working</h3>
+            <p><strong>Cause:</strong> Browser pop-up blocker.</p>
+            <p><strong>Solution:</strong> Allow pop-ups for this site, then try again. The export opens a print dialog.</p>
+
+            <h3>I lost my project</h3>
+            <p><strong>Cause:</strong> Browser data was cleared or you're on a different browser/device.</p>
+            <p><strong>Solution:</strong> Projects currently only save locally. For important work, export frequently and save the PDF/text.</p>
+        </section>
+
+        <!-- CTA -->
+        <div style="text-align: center; margin: 80px 0 40px;">
+            <p style="font-size: 18px; margin-bottom: 24px;">Ready to build your research design?</p>
+            <a href="app.html" class="btn">Launch Methoda</a>
+        </div>
+
+        <div style="text-align: center; padding: 40px 0; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 14px;">
+            <p>Need help? <a href="contact.html" style="color: var(--accent-primary);">Contact Support</a></p>
+        </div>
+    </div>
+</body>
+</html>

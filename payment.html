@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Methoda - Join Pilot Program</title>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=IBM+Plex+Mono:wght@400;500;600&family=Karla:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #0a0e17;
+            --bg-secondary: #131824;
+            --bg-tertiary: #1a2030;
+            --accent-primary: #4a9eff;
+            --accent-secondary: #7c3aed;
+            --text-primary: #e5e7eb;
+            --text-secondary: #9ca3af;
+            --text-muted: #6b7280;
+            --border: #2d3748;
+            --success: #10b981;
+        }
+
+        body {
+            font-family: 'Karla', sans-serif;
+            background: linear-gradient(135deg, var(--bg-primary) 0%, #0f1419 100%);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 600px;
+            width: 100%;
+        }
+
+        .logo {
+            font-family: 'DM Serif Display', serif;
+            font-size: 32px;
+            font-style: italic;
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        h1 {
+            font-family: 'DM Serif Display', serif;
+            font-size: 36px;
+            font-style: italic;
+            text-align: center;
+            margin-bottom: 12px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: var(--text-secondary);
+            margin-bottom: 40px;
+        }
+
+        .pricing-display {
+            text-align: center;
+            padding: 30px;
+            background: var(--bg-tertiary);
+            border: 2px solid var(--accent-primary);
+            border-radius: 12px;
+            margin-bottom: 30px;
+        }
+
+        .pricing-display .price {
+            font-family: 'DM Serif Display', serif;
+            font-size: 56px;
+            font-style: italic;
+            color: var(--accent-primary);
+        }
+
+        .pricing-display .price span {
+            font-size: 24px;
+            color: var(--text-secondary);
+        }
+
+        .pricing-display .badge {
+            display: inline-block;
+            padding: 6px 12px;
+            background: var(--success);
+            color: white;
+            border-radius: 20px;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 12px;
+            font-family: 'IBM Plex Mono', monospace;
+        }
+
+        .features {
+            list-style: none;
+            margin: 30px 0;
+        }
+
+        .features li {
+            padding: 12px 0;
+            color: var(--text-secondary);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .features li:last-child {
+            border-bottom: none;
+        }
+
+        .features li::before {
+            content: '✓';
+            color: var(--success);
+            margin-right: 12px;
+            font-weight: bold;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text-secondary);
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px 16px;
+            background: var(--bg-tertiary);
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            color: var(--text-primary);
+            font-family: 'Karla', sans-serif;
+            font-size: 15px;
+            transition: all 0.3s;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--accent-primary);
+            box-shadow: 0 0 0 4px rgba(74, 158, 255, 0.1);
+        }
+
+        .btn {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 10px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(74, 158, 255, 0.4);
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .info-box {
+            background: rgba(74, 158, 255, 0.1);
+            border: 1px solid var(--accent-primary);
+            border-radius: 8px;
+            padding: 16px;
+            margin: 20px 0;
+            font-size: 14px;
+        }
+
+        .back-link {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .back-link a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .back-link a:hover {
+            color: var(--text-primary);
+        }
+
+        .success-message {
+            background: rgba(16, 185, 129, 0.1);
+            border: 2px solid var(--success);
+            border-radius: 12px;
+            padding: 30px;
+            text-align: center;
+            display: none;
+        }
+
+        .success-message h2 {
+            color: var(--success);
+            margin-bottom: 16px;
+            font-size: 28px;
+        }
+
+        .access-key {
+            background: var(--bg-tertiary);
+            padding: 16px;
+            border-radius: 8px;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 18px;
+            margin: 20px 0;
+            border: 2px solid var(--success);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="logo">Methoda</div>
+
+        <div class="card">
+            <h1>Join the Pilot</h1>
+            <p class="subtitle">Early adopter pricing - locked for 1 year</p>
+
+            <div class="pricing-display">
+                <div class="price">$15<span>/semester</span></div>
+                <div class="badge">50% OFF REGULAR PRICE</div>
+            </div>
+
+            <ul class="features">
+                <li>Unlimited research projects</li>
+                <li>All learning features unlocked</li>
+                <li>Export professional design summaries</li>
+                <li>Priority support</li>
+                <li>Influence product roadmap</li>
+                <li>Price locked for 1 year</li>
+            </ul>
+
+            <form id="payment-form">
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" required placeholder="student@university.edu">
+                </div>
+
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" required placeholder="Jane Doe">
+                </div>
+
+                <div class="form-group">
+                    <label for="institution">University/Institution</label>
+                    <input type="text" id="institution" placeholder="Optional">
+                </div>
+
+                <div class="form-group">
+                    <label for="course">Course (if applicable)</label>
+                    <input type="text" id="course" placeholder="e.g., PSYCH 301: Research Methods">
+                </div>
+
+                <div class="form-group">
+                    <label for="access-key">Pilot Access Key (if you have one)</label>
+                    <input type="text" id="access-key" placeholder="Leave blank to purchase">
+                </div>
+
+                <div class="info-box">
+                    <strong>💳 Stripe Payment Integration</strong><br/>
+                    Payment processing powered by Stripe. Your payment info is secure and never stored on our servers.
+                    <br/><br/>
+                    <!-- In production, Stripe Elements would be embedded here -->
+                    <div style="padding: 20px; background: var(--bg-primary); border-radius: 8px; text-align: center; color: var(--text-muted); margin-top: 12px;">
+                        [Stripe Card Element Placeholder]<br/>
+                        <small>In production: Secure card input form</small>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn">Complete Purchase - $15</button>
+            </form>
+
+            <div class="info-box" style="margin-top: 20px;">
+                <strong>🎓 Professor Access is FREE</strong><br/>
+                If you're a professor interested in the pilot program, <a href="contact.html" style="color: var(--accent-primary);">contact us</a> for complimentary access and the ability to generate student keys.
+            </div>
+        </div>
+
+        <div class="success-message" id="success-message">
+            <h2>✓ Welcome to Methoda!</h2>
+            <p>Your pilot access is now active.</p>
+            <div class="access-key" id="generated-key">
+                <!-- Key will be inserted here -->
+            </div>
+            <p style="color: var(--text-secondary); font-size: 14px;">
+                Save this key! You'll need it to access the platform.
+            </p>
+            <a href="app.html" class="btn" style="margin-top: 20px; display: block; text-decoration: none;">Launch Methoda</a>
+        </div>
+
+        <div class="back-link">
+            <a href="landing-page.html">← Back to home</a>
+        </div>
+    </div>
+
+    <script>
+        // Payment form handling (placeholder - integrate with Stripe in production)
+        document.getElementById('payment-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const email = document.getElementById('email').value;
+            const name = document.getElementById('name').value;
+            const accessKey = document.getElementById('access-key').value;
+
+            // In production: Integrate with Stripe
+            // const stripe = Stripe('your_publishable_key');
+            // const {token} = await stripe.createToken(cardElement);
+            // Send token to your backend
+
+            // For demo purposes: simulate payment success
+            setTimeout(() => {
+                const generatedKey = 'PILOT-' + Math.random().toString(36).substr(2, 9).toUpperCase();
+                
+                // Store in localStorage for demo
+                localStorage.setItem('methodaAccessKey', generatedKey);
+                localStorage.setItem('methodaUserEmail', email);
+                localStorage.setItem('methodaUserName', name);
+
+                // Show success message
+                document.getElementById('payment-form').closest('.card').style.display = 'none';
+                document.getElementById('success-message').style.display = 'block';
+                document.getElementById('generated-key').textContent = generatedKey;
+            }, 1500);
+        });
+
+        // Check if user already has access
+        window.addEventListener('load', () => {
+            const existingKey = localStorage.getItem('methodaAccessKey');
+            if (existingKey) {
+                const userEmail = localStorage.getItem('methodaUserEmail');
+                document.getElementById('payment-form').closest('.card').style.display = 'none';
+                document.getElementById('success-message').style.display = 'block';
+                document.getElementById('success-message').querySelector('h2').textContent = '✓ You Already Have Access';
+                document.getElementById('success-message').querySelector('p').textContent = `Logged in as: ${userEmail}`;
+                document.getElementById('generated-key').textContent = existingKey;
+            }
+        });
+    </script>
+
+    <!-- Stripe.js would be included here in production -->
+    <!-- <script src="https://js.stripe.com/v3/"></script> -->
+</body>
+</html>

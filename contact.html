@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Methoda - Contact & Pilot Program</title>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=IBM+Plex+Mono:wght@400;500;600&family=Karla:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #0a0e17;
+            --bg-secondary: #131824;
+            --bg-tertiary: #1a2030;
+            --accent-primary: #4a9eff;
+            --accent-secondary: #7c3aed;
+            --text-primary: #e5e7eb;
+            --text-secondary: #9ca3af;
+            --text-muted: #6b7280;
+            --border: #2d3748;
+            --success: #10b981;
+        }
+
+        body {
+            font-family: 'Karla', sans-serif;
+            background: linear-gradient(135deg, var(--bg-primary) 0%, #0f1419 100%);
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        nav {
+            padding: 20px 0;
+            margin-bottom: 40px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .logo {
+            font-family: 'DM Serif Display', serif;
+            font-size: 28px;
+            font-style: italic;
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 10px;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .back-link:hover {
+            color: var(--text-primary);
+        }
+
+        h1 {
+            font-family: 'DM Serif Display', serif;
+            font-size: 48px;
+            font-style: italic;
+            margin-bottom: 16px;
+        }
+
+        h2 {
+            font-size: 32px;
+            margin: 60px 0 24px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid var(--border);
+        }
+
+        h3 {
+            font-size: 24px;
+            margin: 32px 0 16px;
+            color: var(--accent-primary);
+        }
+
+        p {
+            margin-bottom: 16px;
+            color: var(--text-secondary);
+        }
+
+        .subtitle {
+            font-size: 18px;
+            color: var(--text-secondary);
+            margin-bottom: 40px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin: 40px 0;
+        }
+
+        .card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 30px;
+            transition: all 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            border-color: var(--accent-primary);
+        }
+
+        .card-icon {
+            font-size: 32px;
+            margin-bottom: 16px;
+            display: block;
+        }
+
+        .card h3 {
+            margin-top: 0;
+            margin-bottom: 12px;
+        }
+
+        .form-section {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 40px;
+            margin: 40px 0;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text-secondary);
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 12px 16px;
+            background: var(--bg-tertiary);
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            color: var(--text-primary);
+            font-family: 'Karla', sans-serif;
+            font-size: 15px;
+            transition: all 0.3s;
+        }
+
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: var(--accent-primary);
+            box-shadow: 0 0 0 4px rgba(74, 158, 255, 0.1);
+        }
+
+        .btn {
+            padding: 14px 32px;
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(74, 158, 255, 0.4);
+        }
+
+        .info-box {
+            background: rgba(74, 158, 255, 0.1);
+            border-left: 4px solid var(--accent-primary);
+            padding: 20px;
+            margin: 24px 0;
+            border-radius: 8px;
+        }
+
+        .success-message {
+            background: rgba(16, 185, 129, 0.1);
+            border: 2px solid var(--success);
+            border-radius: 12px;
+            padding: 24px;
+            text-align: center;
+            display: none;
+            margin-top: 20px;
+        }
+
+        .faq-item {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 16px;
+        }
+
+        .faq-question {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: var(--text-primary);
+        }
+
+        .faq-answer {
+            color: var(--text-secondary);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <nav>
+            <div class="logo">Methoda</div>
+            <a href="landing-page.html" class="back-link">← Back to Home</a>
+        </nav>
+
+        <h1>Get in Touch</h1>
+        <p class="subtitle">Questions about the pilot program? Want professor access? Need support? We're here to help.</p>
+
+        <!-- Contact Methods -->
+        <div class="grid">
+            <div class="card">
+                <span class="card-icon">👩‍🏫</span>
+                <h3>For Professors</h3>
+                <p>Interested in piloting Methoda in your research methods course? Get free access and generate student keys.</p>
+                <a href="#professor-form" style="color: var(--accent-primary); text-decoration: none;">Request Access →</a>
+            </div>
+
+            <div class="card">
+                <span class="card-icon">🎓</span>
+                <h3>For Students</h3>
+                <p>Questions about using Methoda or need help with your research design? Check the guide or reach out.</p>
+                <a href="#support-form" style="color: var(--accent-primary); text-decoration: none;">Get Support →</a>
+            </div>
+
+            <div class="card">
+                <span class="card-icon">💬</span>
+                <h3>General Inquiries</h3>
+                <p>Partnership opportunities, media inquiries, or other questions? Let's talk.</p>
+                <a href="#contact-form" style="color: var(--accent-primary); text-decoration: none;">Contact Us →</a>
+            </div>
+        </div>
+
+        <!-- Professor Access Form -->
+        <section id="professor-form">
+            <h2>Professor Pilot Program</h2>
+            <p>Join our pilot program and get free access for you and your students. We're looking for 5-10 professors to provide feedback during Fall 2024.</p>
+
+            <div class="info-box">
+                <strong>What You Get:</strong><br/>
+                ✓ Free unlimited access for you and your students<br/>
+                ✓ Ability to generate access keys for your class<br/>
+                ✓ Student progress visibility (coming soon)<br/>
+                ✓ Direct line to product development<br/>
+                ✓ Influence on future features
+            </div>
+
+            <div class="form-section">
+                <form id="professor-request-form">
+                    <div class="form-group">
+                        <label for="prof-name">Your Name *</label>
+                        <input type="text" id="prof-name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="prof-email">Email *</label>
+                        <input type="email" id="prof-email" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="prof-institution">Institution *</label>
+                        <input type="text" id="prof-institution" required placeholder="e.g., Stanford University">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="prof-department">Department *</label>
+                        <input type="text" id="prof-department" required placeholder="e.g., Psychology">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="prof-course">Course(s) You'd Use This In *</label>
+                        <textarea id="prof-course" required placeholder="e.g., PSYCH 301: Research Methods (Fall 2024, ~40 students)"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="prof-why">Why are you interested in Methoda?</label>
+                        <textarea id="prof-why" placeholder="Optional: Tell us what you hope to achieve or what challenges you face teaching methodology"></textarea>
+                    </div>
+
+                    <button type="submit" class="btn">Request Professor Access</button>
+
+                    <div class="success-message" id="prof-success">
+                        ✓ Request submitted! We'll be in touch within 24 hours with your access credentials.
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- Support Form -->
+        <section id="support-form">
+            <h2>Student Support</h2>
+            <p>Need help using Methoda or have questions about your research design?</p>
+
+            <div class="form-section">
+                <form id="student-support-form">
+                    <div class="form-group">
+                        <label for="support-email">Your Email *</label>
+                        <input type="email" id="support-email" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="support-subject">Subject *</label>
+                        <select id="support-subject" required>
+                            <option value="">Select topic...</option>
+                            <option value="technical">Technical Issue</option>
+                            <option value="how-to">How to Use Feature</option>
+                            <option value="methodology">Methodology Question</option>
+                            <option value="export">Export/Download Issue</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="support-message">Describe Your Issue *</label>
+                        <textarea id="support-message" required placeholder="Please be as specific as possible..."></textarea>
+                    </div>
+
+                    <button type="submit" class="btn">Send Message</button>
+
+                    <div class="success-message" id="support-success">
+                        ✓ Message sent! We typically respond within 1 business day.
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- General Contact -->
+        <section id="contact-form">
+            <h2>General Contact</h2>
+
+            <div class="form-section">
+                <form id="general-contact-form">
+                    <div class="form-group">
+                        <label for="contact-name">Name *</label>
+                        <input type="text" id="contact-name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="contact-email">Email *</label>
+                        <input type="email" id="contact-email" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="contact-subject">Subject *</label>
+                        <input type="text" id="contact-subject" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="contact-message">Message *</label>
+                        <textarea id="contact-message" required></textarea>
+                    </div>
+
+                    <button type="submit" class="btn">Send Message</button>
+
+                    <div class="success-message" id="contact-success">
+                        ✓ Message sent! We'll get back to you soon.
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- FAQ -->
+        <section id="faq">
+            <h2>Frequently Asked Questions</h2>
+
+            <div class="faq-item">
+                <div class="faq-question">How does the pilot program work?</div>
+                <div class="faq-answer">
+                    Professors get free access and can generate access keys for students. Students pay $15/semester (50% off regular price). Pilot runs through Spring 2025.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">What's the time commitment for pilot professors?</div>
+                <div class="faq-answer">
+                    Minimal. Try it yourself (15 min), introduce to students (5 min in class), optional 30-min feedback call at end of semester. We value your time.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">Can I use this if my university has strict AI policies?</div>
+                <div class="faq-answer">
+                    Yes! Methoda doesn't write essays or generate conclusions. It's a structural thinking tool that forces students to make methodological decisions. Most academic integrity policies permit scaffolding tools.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">What data do you collect?</div>
+                <div class="faq-answer">
+                    Currently: email, name, institution (optional). Project data stays in your browser (localStorage). We don't sell data or use it for training AI models.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">What happens after the pilot?</div>
+                <div class="faq-answer">
+                    Pilot participants keep their discounted pricing for 1 year. We'll add cloud sync, professor dashboards, and LMS integration based on feedback.
+                </div>
+            </div>
+        </section>
+
+        <div style="text-align: center; padding: 40px 0; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 14px; margin-top: 80px;">
+            <p>Prefer email? Reach us at: <a href="mailto:hello@methoda.app" style="color: var(--accent-primary);">hello@methoda.app</a></p>
+        </div>
+    </div>
+
+    <script>
+        // Form submission handlers (placeholder - integrate with backend)
+        document.getElementById('professor-request-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            // In production: Send to backend/email service
+            document.getElementById('prof-success').style.display = 'block';
+            e.target.reset();
+
+            // Log to console for demo
+            console.log('Professor access request submitted');
+        });
+
+        document.getElementById('student-support-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            document.getElementById('support-success').style.display = 'block';
+            e.target.reset();
+            console.log('Support request submitted');
+        });
+
+        document.getElementById('general-contact-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            document.getElementById('contact-success').style.display = 'block';
+            e.target.reset();
+            console.log('Contact form submitted');
+        });
+    </script>
+</body>
+</html>
